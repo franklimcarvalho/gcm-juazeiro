@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GCM Juazeiro — Baixar o app</title>
-<meta name="description" content="Plataforma de Estudos GCM Juazeiro do Norte v2.1: abrir no navegador ou baixar o APK para Android.">
+<meta name="description" content="Plataforma de Estudos GCM Juazeiro do Norte v2.2: abrir no navegador ou baixar o APK para Android.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef2f8;color:#12233f}
 main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
@@ -39,7 +39,7 @@ async function baixarApk(){
     let b64='';for(let i=1;i<=8;i++){const r=await fetch('apk-'+i+'.b64.txt');if(!r.ok)throw new Error('download');b64+=(await r.text()).replace(/\s+/g,'')}
     const bin=atob(b64);const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    salvar(new Blob([bytes],{type:'application/vnd.android.package-archive'}),'GCM-Juazeiro-v2.1.apk');
+    salvar(new Blob([bytes],{type:'application/vnd.android.package-archive'}),'GCM-Juazeiro-v2.2.apk');
     msg.textContent='Download pronto. Abra o arquivo e toque em Instalar.';
   }catch(e){msg.textContent='Não consegui baixar agora. Confira a internet e tente de novo.'}
 }
